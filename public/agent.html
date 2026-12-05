@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -16,32 +17,276 @@
 
 <body data-role="Agent" hidden>
 
+<!-- Application header -->
 <header class="app-header">
 
     <div class="brand">
         <span class="brand-icon">IT</span>
-        CAMPUS IT | MISSION CONTROL
+
+        <div class="mission-brand">
+            <span>CAMPUS IT</span>
+            <small>MISSION CONTROL</small>
+        </div>
     </div>
 
     <div class="header-user">
-        <span id="userName"></span>
+
+        <div class="agent-profile">
+            <span id="userName"></span>
+            <small>IT Support Agent</small>
+        </div>
 
         <button
                 id="logoutButton"
                 class="logout-button">
             Sign out
         </button>
+
     </div>
 
 </header>
 
-<main class="dashboard-container">
+<main class="dashboard-container agent-dashboard">
 
-    <h1>Mission Control</h1>
+    <!-- Dashboard introduction -->
+    <section class="dashboard-intro">
 
-    <p class="muted">
-        Monitor and manage campus IT service requests.
-    </p>
+        <div>
+            <p class="eyebrow login-eyebrow">
+                IT SERVICE OPERATIONS
+            </p>
+
+            <h1>Mission Control</h1>
+
+            <p class="muted">
+                Monitor, manage and resolve campus IT service requests.
+            </p>
+        </div>
+
+        <button
+                id="refreshButton"
+                class="secondary-button refresh-button"
+                type="button">
+
+            <span aria-hidden="true">&#8635;</span>
+            Refresh
+
+        </button>
+
+    </section>
+
+    <!-- Feedback messages -->
+    <div
+            id="agentMessage"
+            class="success-message"
+            role="status"
+            hidden>
+    </div>
+
+    <div
+            id="agentError"
+            class="error-message"
+            role="alert"
+            hidden>
+    </div>
+
+    <!-- Operational counters -->
+    <section
+            id="stateCounters"
+            class="state-counter-grid"
+            aria-label="Service request statistics">
+    </section>
+
+    <!-- Search and filtering -->
+    <section class="agent-filter-panel">
+
+        <div class="filter-heading">
+
+            <div>
+                <h2>Service request queue</h2>
+
+                <p
+                        id="queueSummary"
+                        class="muted">
+                    Loading requests...
+                </p>
+            </div>
+
+            <button
+                    id="clearFiltersButton"
+                    class="text-button"
+                    type="button">
+                Clear filters
+            </button>
+
+        </div>
+
+        <div class="agent-filter-grid">
+
+            <div class="form-group">
+
+                <label for="agentSearch">
+                    Request number
+                </label>
+
+                <div class="request-search">
+
+                    <svg
+                            class="search-icon"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true">
+
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 4 4"/>
+
+                    </svg>
+
+                    <input
+                            type="search"
+                            id="agentSearch"
+                            placeholder="Search request number here"
+                            autocomplete="off">
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="assignmentFilter">
+                    Assignment
+                </label>
+
+                <select id="assignmentFilter">
+
+                    <option value="All">
+                        All requests
+                    </option>
+
+                    <option value="Mine">
+                        My assignments
+                    </option>
+
+                    <option value="Unassigned">
+                        Unassigned
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="stateFilter">
+                    State
+                </label>
+
+                <select id="stateFilter">
+
+                    <option value="All">
+                        All states
+                    </option>
+
+                    <option>New</option>
+                    <option>In Progress</option>
+                    <option>On Hold</option>
+                    <option>Resolved</option>
+                    <option>Closed</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Desktop and mobile workspace -->
+    <div class="mission-layout">
+
+        <!-- Request queue -->
+        <div class="mission-queue">
+
+            <!-- Pinned requests -->
+            <section id="pinnedSection" hidden>
+
+                <div class="queue-section-heading">
+
+                    <h3>
+                        <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                aria-hidden="true">
+
+                            <path d="M16 3l5 5-4 1-3 5v3l-2 2-7-7 2-2h3l5-3z"/>
+                            <path d="M9 15l-6 6"/>
+
+                        </svg>
+
+                        Pinned requests
+                    </h3>
+
+                    <span
+                            id="pinnedCount"
+                            class="tab-count">0</span>
+
+                </div>
+
+                <div
+                        id="pinnedQueue"
+                        class="agent-request-list">
+                </div>
+
+            </section>
+
+            <!-- Regular requests -->
+            <section id="regularSection">
+
+                <div class="queue-section-heading">
+
+                    <h3>Request queue</h3>
+
+                    <span
+                            id="regularCount"
+                            class="tab-count">0</span>
+
+                </div>
+
+                <div
+                        id="regularQueue"
+                        class="agent-request-list">
+                </div>
+
+            </section>
+
+            <!-- No results -->
+            <div id="agentEmptyState" hidden></div>
+
+        </div>
+
+        <!-- Desktop ticket workspace -->
+        <aside
+                id="desktopWorkspace"
+                class="desktop-workspace">
+
+        </aside>
+
+    </div>
+
+    <footer class="site-footer">
+        Campus IT Service Hub |
+        Mission Control |
+        2026
+    </footer>
 
 </main>
 

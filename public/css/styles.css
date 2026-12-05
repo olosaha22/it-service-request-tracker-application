@@ -978,3 +978,707 @@ summary:focus-visible {
     background: #e0e6ed;
     color: var(--primary);
 }
+
+/* =========================================
+   Mission Control branding
+   ========================================= */
+
+.agent-dashboard {
+    max-width: 1600px;
+}
+
+.mission-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mission-brand small {
+    color: #9bb2c8;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.agent-profile {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+}
+
+.agent-profile small {
+    color: #9bb2c8;
+    font-size: 11px;
+}
+
+.refresh-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.refresh-button span {
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* =========================================
+   Operational state counters
+   ========================================= */
+
+.state-counter-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.state-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    min-width: 0;
+    min-height: 100px;
+    justify-content: center;
+    padding: 18px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--counter-color);
+    border-radius: 10px;
+
+    text-align: left;
+
+    box-shadow: 0 2px 6px
+        rgba(16, 38, 62, 0.03);
+
+    transition:
+        background 0.2s,
+        box-shadow 0.2s;
+}
+
+.state-counter:hover {
+    background: #f5f9fb;
+}
+
+.state-counter.selected {
+    background: #edf5f8;
+
+    box-shadow: 0 0 0 2px
+        var(--counter-color);
+}
+
+.counter-icon {
+    color: var(--counter-color);
+    font-size: 23px;
+    line-height: 1;
+}
+
+.counter-value {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.counter-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* State counter accent colours */
+
+.counter-new {
+    --counter-color: #2456a0;
+}
+
+.counter-in-progress {
+    --counter-color: #216c7d;
+}
+
+.counter-on-hold {
+    --counter-color: #b88628;
+}
+
+.counter-resolved {
+    --counter-color: #216b42;
+}
+
+.counter-closed {
+    --counter-color: #64748b;
+}
+
+/* =========================================
+   Agent search and filter panel
+   ========================================= */
+
+.agent-filter-panel {
+    padding: 22px;
+    margin-bottom: 28px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.filter-heading h2 {
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+.filter-heading p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.text-button {
+    color: #28717e;
+    background: transparent;
+    border: none;
+    padding: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.text-button:hover {
+    text-decoration: underline;
+}
+
+.agent-filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 18px;
+}
+
+.agent-filter-grid .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.agent-filter-grid .request-search {
+    max-width: none;
+}
+
+.agent-filter-grid input,
+.agent-filter-grid select {
+    min-height: 46px;
+}
+
+/* =========================================
+   Mission Control workspace layout
+   ========================================= */
+
+.mission-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(0, 1fr);
+
+    gap: 24px;
+    align-items: start;
+}
+
+.mission-queue,
+.desktop-workspace {
+    min-width: 0;
+}
+
+.mission-queue > section {
+    margin-bottom: 26px;
+}
+
+.queue-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.queue-section-heading h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0;
+    font-size: 16px;
+    color: var(--primary);
+}
+
+.queue-section-heading svg {
+    color: #28717e;
+}
+
+/* =========================================
+   Agent request cards
+   ========================================= */
+
+.agent-request-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.agent-request-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.2s,
+        background 0.2s;
+}
+
+.agent-request-card.pinned {
+    background: #f5fafc;
+    border-color: #a9c7d2;
+}
+
+.agent-request-card.selected {
+    border-color: #28717e;
+
+    box-shadow: 0 0 0 1px
+        #28717e;
+}
+
+.agent-card-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+}
+
+.agent-card-content {
+    flex: 1;
+    min-width: 0;
+
+    display: block;
+    text-align: left;
+
+    background: transparent;
+    color: var(--text);
+    border: none;
+    padding: 0;
+}
+
+.agent-card-content:hover .agent-ticket-title {
+    color: #28717e;
+}
+
+.agent-ticket-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.agent-ticket-number {
+    color: #28717e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.agent-ticket-title {
+    display: block;
+
+    margin: 12px 0 8px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.agent-ticket-requester {
+    display: block;
+
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.agent-ticket-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-top: 14px;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.agent-ticket-priority {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.priority-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+}
+
+.priority-dot-high {
+    background: #b42318;
+}
+
+.priority-dot-medium {
+    background: #c18c40;
+}
+
+.priority-dot-low {
+    background: #648798;
+}
+
+/* =========================================
+   Personal pin button
+   ========================================= */
+
+.pin-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #94a3b8;
+
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+.pin-button:hover {
+    background: #e4eff4;
+    color: #28717e;
+}
+
+.pin-button.is-pinned {
+    background: #dcecf2;
+    color: #28717e;
+}
+
+.pin-button.is-pinned svg {
+    fill: #28717e;
+}
+
+/* =========================================
+   Selected ticket workspace
+   ========================================= */
+
+.workspace-panel {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.workspace-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 18px 22px;
+
+    background: var(--primary);
+    color: white;
+}
+
+.workspace-header small {
+    display: block;
+    color: #9bb2c8;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+.workspace-header strong {
+    font-size: 16px;
+}
+
+.workspace-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: transparent;
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 26px;
+}
+
+.workspace-close:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.workspace-content {
+    padding: 24px;
+}
+
+.workspace-content h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.workspace-placeholder {
+    min-height: 340px;
+}
+
+/* =========================================
+   Tablet layout
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .mission-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .desktop-workspace {
+        display: none;
+    }
+
+    .agent-request-card .workspace-panel {
+        border: none;
+        border-top: 1px solid var(--border);
+        border-radius: 0;
+    }
+
+    .agent-request-card .workspace-header {
+        background: #e4eff4;
+        color: var(--primary);
+    }
+
+    .agent-request-card .workspace-header small {
+        color: var(--muted);
+    }
+
+    .agent-request-card .workspace-close {
+        color: var(--primary);
+    }
+}
+
+/* =========================================
+   Mobile field workspace
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .state-counter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .state-counter {
+        min-height: 85px;
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .counter-value {
+        font-size: 26px;
+    }
+
+    /* =========================================
+       Compact agent ticket layout
+       ========================================= */
+
+    .counter-label {
+        font-size: 11px;
+    }
+
+    .counter-icon {
+        font-size: 19px;
+    }
+
+    .agent-filter-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .agent-filter-grid .form-group:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .agent-filter-panel {
+        padding: 16px;
+    }
+
+    .filter-heading h2 {
+        font-size: 17px;
+    }
+
+    .agent-card-row {
+        padding: 14px;
+        gap: 8px;
+    }
+
+    .pin-button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .agent-ticket-title {
+        font-size: 15px;
+    }
+
+    .workspace-content {
+        padding: 16px;
+    }
+
+    .workspace-content h2 {
+        font-size: 19px;
+    }
+
+    .workspace-header {
+        padding: 14px 16px;
+    }
+
+    .agent-filter-grid input,
+    .agent-filter-grid select {
+        font-size: 16px;
+    }
+}
+
+.counter-all {
+    --counter-color: #28717e;
+}
+
+.mobile-all-counter {
+    display: none;
+}
+
+@media (max-width: 600px) {
+
+    .mobile-all-counter {
+        display: flex;
+    }
+}
+
+/* =========================================
+   Compact agent ticket layout
+   ========================================= */
+
+.agent-card-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+}
+
+.agent-ticket-top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+}
+
+.agent-ticket-identifier {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+}
+
+.agent-ticket-number {
+    white-space: nowrap;
+}
+
+.agent-card-content {
+    width: 100%;
+}
+
+.agent-ticket-title {
+    margin: 8px 0;
+}
+
+/* Compact inline pin */
+
+.pin-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+
+    border-radius: 4px;
+    background: transparent;
+    color: #94a3b8;
+}
+
+.pin-button svg {
+    width: 14px;
+    height: 14px;
+}
+
+.pin-button.is-pinned {
+    background: transparent;
+    color: #28717e;
+}
+
+.pin-button:hover {
+    background: #e4eff4;
+    color: #28717e;
+}
+
+/* Mobile touch target */
+
+@media (max-width: 600px) {
+
+    .pin-button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .agent-ticket-identifier {
+        gap: 3px;
+    }
+}

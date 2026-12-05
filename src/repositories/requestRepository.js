@@ -1,4 +1,5 @@
 const db = require('../../database/db');
+const pinRepository = require('./pinRepository');
 
 // Base query for retrieving requests and associated users
 const baseQuery = `
@@ -159,6 +160,14 @@ const updateState = db.transaction((change) => {
         change.newState,
         change.note
     );
+
+    // Remove all personal pins when a request is closed
+    if (change.newState === 'Closed') {
+
+        pinRepository.removeAllByRequest(
+            change.requestId
+        );
+    }
 
     return findById(change.requestId);
 });
