@@ -58,8 +58,68 @@ function createRequest(req, res, next) {
     }
 }
 
+// Assign a request to the authenticated agent
+function assignRequest(req, res, next) {
+
+    try {
+        const request = requestService.assignRequest(
+            req.user,
+            Number(req.params.id)
+        );
+
+        return res.status(200).json({
+            message: 'Request assigned successfully.',
+            request: request
+        });
+
+    } catch (err) {
+        next(err);
+    }
+}
+
+// Change the state of a request
+function changeState(req, res, next) {
+
+    try {
+        const request = requestService.changeState(
+            req.user,
+            Number(req.params.id),
+            req.body
+        );
+
+        return res.status(200).json({
+            message: 'Request state updated successfully.',
+            request: request
+        });
+
+    } catch (err) {
+        next(err);
+    }
+}
+
+// Retrieve request history
+function getHistory(req, res, next) {
+
+    try {
+        const history = requestService.getHistory(
+            req.user,
+            Number(req.params.id)
+        );
+
+        return res.status(200).json({
+            history: history
+        });
+
+    } catch (err) {
+        next(err);
+    }
+}
+
 module.exports = {
     listRequests,
     getRequest,
-    createRequest
+    createRequest,
+    assignRequest,
+    changeState,
+    getHistory
 };

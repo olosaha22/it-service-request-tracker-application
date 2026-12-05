@@ -115,9 +115,82 @@ const create = db.transaction((request) => {
     return findById(requestId);
 });
 
+// Assign a request to an agent
+function assignAgent(requestId, agentId) {
+
+    db.prepare(`
+        UPDATE requests
+        SET agent_id = ?,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = ?
+    `).run(agentId, requestId);
+
+    return findById(requestId);
+}
+
+// Update request state and record its history atomically
+const updateState = db.transaction((change) => {
+
+    db.prepare(`
+        UPDATE requests
+        SET state = ?,
+            agent_id = ?,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = ?
+    `).run(
+        change.newState,
+        change.agentId,
+        change.requestId
+    );
+
+    db.prepare(`
+        INSERT INTO request_history (
+            request_id,
+            changed_by,
+            previous_state,
+            new_state,
+            note
+        )
+        VALUES (?, ?, ?, ?, ?)
+    `).run(
+        change.requestId,
+        change.changedBy,
+        change.previousState,
+        change.newState,
+        change.note
+    );
+
+    return findById(change.requestId);
+});
+
+// Retrieve the complete history of a request
+function findHistory(requestId) {
+
+    return db.prepare(`
+        SELECT
+            h.id,
+            h.request_id,
+            h.changed_by,
+            u.name AS changed_by_name,
+            u.role AS changed_by_role,
+            h.previous_state,
+            h.new_state,
+            h.note,
+            h.changed_at
+        FROM request_history h
+        INNER JOIN users u
+            ON h.changed_by = u.id
+        WHERE h.request_id = ?
+        ORDER BY h.changed_at ASC, h.id ASC
+    `).all(requestId);
+}
+
 module.exports = {
     findByRequester,
     findAll,
     findById,
-    create
+    create,
+    assignAgent,
+    updateState,
+    findHistory
 };

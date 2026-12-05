@@ -1,5 +1,6 @@
 const requestRepository = require('../repositories/requestRepository');
 const AppError = require('../utils/AppError');
+const lifecycleService = require('./lifecycleService');
 
 // Supported application values
 const CATEGORIES = [
@@ -143,8 +144,95 @@ function createRequest(user, data) {
     });
 }
 
+// Allow an agent to assign a request to themselves
+function assignRequest(user, id) {
+
+    if (user.role !== 'Agent') {
+        throw new AppError(
+            'Only agents can assign requests.',
+            403
+        );
+    }
+
+    const request = getRequest(user, id);
+
+    if (request.state === 'Closed') {
+        throw new AppError(
+            'Closed requests cannot be modified.',
+            400
+        );
+    }
+
+    // Prevent agents from taking another agent's request
+    if (
+        request.agent_id !== null &&
+        request.agent_id !== user.id
+    ) {
+        throw new AppError(
+            'This request is already assigned to another agent.',
+            403
+        );
+    }
+
+    // Already assigned to the current agent
+    if (request.agent_id === user.id) {
+        return request;
+    }
+
+    return requestRepository.assignAgent(
+        request.id,
+        user.id
+    );
+}
+
+// Validate and perform a request state transition
+function changeState(user, id, data) {
+
+    // Retrieve request and enforce ownership
+    const request = getRequest(user, id);
+
+    // Validate the proposed lifecycle transition
+    const transition = lifecycleService.validateTransition(
+        request,
+        user,
+        data
+    );
+
+    let agentId = request.agent_id;
+
+    // Automatically assign a New request when work begins
+    if (
+        request.state === 'New' &&
+        transition.newState === 'In Progress' &&
+        agentId === null
+    ) {
+        agentId = user.id;
+    }
+
+    // Perform the state update and record its history
+    return requestRepository.updateState({
+        requestId: request.id,
+        changedBy: user.id,
+        previousState: request.state,
+        newState: transition.newState,
+        agentId: agentId,
+        note: transition.note
+    });
+}
+
+// Retrieve history after verifying request access
+function getHistory(user, id) {
+
+    const request = getRequest(user, id);
+
+    return requestRepository.findHistory(request.id);
+}
+
 module.exports = {
     listRequests,
     getRequest,
-    createRequest
+    createRequest,
+    assignRequest,
+    changeState,
+    getHistory
 };

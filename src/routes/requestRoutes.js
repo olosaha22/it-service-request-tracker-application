@@ -30,4 +30,23 @@ router.post(
     requestController.createRequest
 );
 
+// Assign a request to the authenticated agent
+router.patch(
+    '/:id/assign',
+    requireRole('Agent'),
+    requestController.assignRequest
+);
+
+// Change request lifecycle state
+router.patch(
+    '/:id/state',
+    requestController.changeState
+);
+
+// Retrieve request history
+router.get(
+    '/:id/history',
+    requestController.getHistory
+);
+
 module.exports = router;
