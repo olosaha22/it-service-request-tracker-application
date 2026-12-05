@@ -2,6 +2,7 @@ const express = require('express');
 
 const requestController = require('../controllers/requestController');
 const pinController = require('../controllers/pinController');
+const workNoteController = require('../controllers/workNoteController');
 
 const {
     requireAuth,
@@ -70,6 +71,20 @@ router.delete(
     '/:id/pin',
     requireRole('Agent'),
     pinController.unpinRequest
+);
+
+// Retrieve internal work notes - Agents only
+router.get(
+    '/:id/work-notes',
+    requireRole('Agent'),
+    workNoteController.getWorkNotes
+);
+
+// Create an internal work note - Agents only
+router.post(
+    '/:id/work-notes',
+    requireRole('Agent'),
+    workNoteController.createWorkNote
 );
 
 module.exports = router;
