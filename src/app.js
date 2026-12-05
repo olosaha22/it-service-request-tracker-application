@@ -1,6 +1,8 @@
 const express = require('express');
 const session = require('express-session');
 const authRoutes = require('./routes/authRoutes');
+const requestRoutes = require('./routes/requestRoutes');
+const AppError = require('./utils/AppError');
 
 const app = express();
 
@@ -36,6 +38,7 @@ app.get('/api/health', (req, res) => {
 
 // Register authentication API routes
 app.use('/api/auth', authRoutes);
+app.use('/api/requests', requestRoutes);
 
 // Handle unknown API endpoints
 app.use('/api', (req, res) => {
@@ -45,14 +48,35 @@ app.use('/api', (req, res) => {
 });
 
 // Centralized error handling
+// Centralized error handling
 app.use((err, req, res, next) => {
 
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    // Handle expected application errors
+    if (err instanceof AppError) {
+        return res.status(err.statusCode).json({
+            error: err.message
+        });
+    }
+
+    // Handle malformed JSON
     if (err.type === 'entity.parse.failed') {
         return res.status(400).json({
             error: 'Invalid JSON request body.'
         });
     }
 
+    // Handle oversized request bodies
+    if (err.type === 'entity.too.large') {
+        return res.status(413).json({
+            error: 'Request body is too large.'
+        });
+    }
+
+    // Log unexpected errors on the server
     console.error(err);
 
     return res.status(500).json({
