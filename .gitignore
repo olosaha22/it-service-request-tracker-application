@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# IntelliJ configuration
+.idea/
+*.iml
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated database files
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Testing
+coverage/
+
+# Logs
+*.log
