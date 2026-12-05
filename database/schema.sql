@@ -104,3 +104,27 @@ ON requests(state);
 
 CREATE INDEX IF NOT EXISTS idx_history_request
 ON request_history(request_id);
+
+-- Stores personal pinned requests for IT agents
+CREATE TABLE IF NOT EXISTS pinned_requests (
+
+    user_id INTEGER NOT NULL,
+
+    request_id INTEGER NOT NULL,
+
+    pinned_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (user_id, request_id),
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (request_id)
+        REFERENCES requests(id)
+        ON DELETE CASCADE
+);
+
+-- Supports efficient removal of pins when a request is closed
+CREATE INDEX IF NOT EXISTS idx_pinned_requests_request
+ON pinned_requests(request_id);
