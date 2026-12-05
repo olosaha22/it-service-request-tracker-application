@@ -3,6 +3,7 @@ const session = require('express-session');
 const authRoutes = require('./routes/authRoutes');
 const requestRoutes = require('./routes/requestRoutes');
 const AppError = require('./utils/AppError');
+const path = require('node:path');
 
 const app = express();
 
@@ -39,6 +40,11 @@ app.get('/api/health', (req, res) => {
 // Register authentication API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/requests', requestRoutes);
+
+// Serve static front-end files
+app.use(express.static(
+    path.join(__dirname, '../public')
+));
 
 // Handle unknown API endpoints
 app.use('/api', (req, res) => {

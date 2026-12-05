@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Campus IT | Service Hub</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <script src="/js/api.js" defer></script>
+    <script src="/js/login.js" defer></script>
+</head>
+
+<body class="login-page">
+
+<main class="login-container">
+
+    <!-- Branding and welcome panel -->
+    <section class="brand-panel">
+
+        <div class="brand">
+            <span class="brand-icon">IT</span>
+            HelpMe
+        </div>
+
+        <div class="brand-content">
+
+            <p class="eyebrow">
+                Here to help all your IT student needs
+            </p>
+
+            <h1>
+                Technology that keeps campus moving.
+            </h1>
+
+            <p class="brand-description">
+                One central hub to submit, track and
+                resolve your IT service requests.
+            </p>
+
+            <div class="feature-list">
+                <span>01 — Submit service requests</span>
+                <span>02 — Track request progress</span>
+                <span>03 — Connect with IT support</span>
+            </div>
+
+        </div>
+
+        <p class="brand-footer">
+            IT SERVICE MANAGEMENT PORTAL
+        </p>
+
+    </section>
+
+    <!-- Login form -->
+    <section class="login-panel">
+
+        <div class="login-content">
+
+            <p class="eyebrow login-eyebrow">
+                SERVICE HUB
+            </p>
+
+            <h2>Welcome back.</h2>
+
+            <p class="muted">
+                Sign in to your IT service account.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="username"
+                            required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+                </div>
+
+                <div
+                        id="loginError"
+                        class="error-message"
+                        role="alert"
+                        hidden>
+                </div>
+
+                <button
+                        type="submit"
+                        id="loginButton"
+                        class="primary-button full-width">
+
+                    Sign in &rarr;
+
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                Session-based authentication
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    Campus IT Service Hub |
+    Demonstration Application |
+    2026
+</footer>
+
+</body>
+</html>
