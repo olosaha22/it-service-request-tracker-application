@@ -128,3 +128,29 @@ CREATE TABLE IF NOT EXISTS pinned_requests (
 -- Supports efficient removal of pins when a request is closed
 CREATE INDEX IF NOT EXISTS idx_pinned_requests_request
 ON pinned_requests(request_id);
+
+-- Internal work notes authored by IT agents
+CREATE TABLE IF NOT EXISTS work_notes (
+
+    id INTEGER PRIMARY KEY,
+
+    request_id INTEGER NOT NULL,
+
+    author_id INTEGER NOT NULL,
+
+    note TEXT NOT NULL CHECK (
+        length(trim(note)) BETWEEN 1 AND 5000
+    ),
+
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (request_id)
+        REFERENCES requests(id),
+
+    FOREIGN KEY (author_id)
+        REFERENCES users(id)
+);
+
+-- Supports efficient retrieval of request work notes
+CREATE INDEX IF NOT EXISTS idx_work_notes_request
+ON work_notes(request_id);
