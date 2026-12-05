@@ -7,6 +7,15 @@ const path = require('node:path');
 
 const app = express();
 
+const isProduction =
+    process.env.NODE_ENV === 'production';
+
+app.disable('x-powered-by');
+
+if (isProduction) {
+    app.set('trust proxy', 'loopback');
+}
+
 // Parse incoming JSON request bodies
 app.use(express.json());
 
@@ -23,7 +32,7 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        secure: false,
+        secure: isProduction,
         sameSite: 'lax',
         maxAge: 60 * 60 * 1000
     }
@@ -36,6 +45,52 @@ app.get('/api/health', (req, res) => {
         message: 'Campus IT Service Request Tracker API is running.'
     });
 });
+
+// Prevent cross-origin API write operations
+if (isProduction) {
+
+    const publicOrigin = process.env.PUBLIC_ORIGIN;
+
+    if (!publicOrigin) {
+
+        throw new Error(
+            'PUBLIC_ORIGIN is not configured.'
+        );
+    }
+
+    app.use('/api', (req, res, next) => {
+
+        const safeMethods = [
+            'GET',
+            'HEAD',
+            'OPTIONS'
+        ];
+
+        if (safeMethods.includes(req.method)) {
+            return next();
+        }
+
+        const origin = req.get('Origin');
+
+        if (origin !== publicOrigin) {
+
+            return res.status(403).json({
+
+                error: 'Request origin is not permitted.'
+            });
+        }
+
+        next();
+    });
+
+    // Prevent caching of API responses
+    app.use('/api', (req, res, next) => {
+
+        res.set('Cache-Control', 'no-store');
+
+        next();
+    });
+}
 
 // Register authentication API routes
 app.use('/api/auth', authRoutes);
