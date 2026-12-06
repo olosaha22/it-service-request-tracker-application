@@ -30,7 +30,7 @@ Password: Test123!
 
 A **HelpMe API** was created to access and manage application ticket data at the database level. See the API reference section lower down to learn about the functionalities this API offers.
 
-## Design Considerations
+## System Architecture Overview
 
 This application was designed using a **modular monolith** architecture approach. This design methodology was chosen as given the small timeframe, the different aspects of the application could be designed and built independently in modules but would be simple to deploy and host as a monolith codebase. A full-stack Javascript tech stack was chosen to keep a simple application build.
 
@@ -44,13 +44,42 @@ The breakdown of modules was as follows:
 4. Front-End User Interface
    1.  Combination of HTML, CSS and JavaScript
   
-## Requirements
+### Mapping System behavior
 
+From the stated requirements, the intended system behavior for ticket was mapped out into the following flow diagram and was utlized to help build the functions that allow this functionality.
+
+<img width="705" height="529" alt="Screenshot 2026-12-06 1056567" src="https://github.com/user-attachments/assets/9aaa912e-a3a7-4e0f-bbca-2a88b4b7f48b" />
+
+### Creating the REST API
+
+The below flow diagram was created to help map out the required behaviour and error handling for the HelpMe API built with Express.js
+
+<img width="666" height="703" alt="Screenshot 2026-12-06 112810" src="https://github.com/user-attachments/assets/951504ef-3f54-4630-b321-6e49f393d5c3" />
+
+To access the API, use `https://helpme-it-ticket-tracker.duckdns.org` followed by the appropriate endpoint. Authenticate using `POST /api/auth/login` with a valid user's email and password, enable cookie handling in your API client, use JSON for request bodies, and include the `Origin` header with the hosted application's URL for all POST, PATCH, PUT and DELETE requests.
+
+| Endpoint | Description |
+| --- | --- |
+| `GET /api/health` | Checks if the API server is running. |
+| `POST /api/auth/login` | Authenticates a user and creates a session. |
+| `GET /api/auth/me` | Retrieves the logged-in user's details. |
+| `POST /api/auth/logout` | Ends the current user session. |
+| `GET /api/requests` | Retrieves accessible service requests, with state filtering for agents. |
+| `POST /api/requests` | Creates a new service request. |
+| `GET /api/requests/:id` | Retrieves a specific service request. |
+| `PATCH /api/requests/:id/assign` | Assigns a request to the logged-in agent. |
+| `PATCH /api/requests/:id/state` | Validates and updates a request's lifecycle state. |
+| `GET /api/requests/:id/history` | Retrieves the state transition history of a request. |
+| `GET /api/requests/pins` | Retrieves an agent's personally pinned requests. |
+| `PUT /api/requests/:id/pin` | Adds a request to an agent's personal pins. |
+| `DELETE /api/requests/:id/pin` | Removes a request from an agent's personal pins. |
+| `GET /api/requests/:id/work-notes` | Retrieves internal agent Work Notes for a request. |
+| `POST /api/requests/:id/work-notes` | Adds an internal Work Note to a request. |
 
 
 ### Database
 
-The following database schema was desinged to capture the major requirements from the assignment.
+The following database schema was desinged to ensure the right tables were being created to achieve the stated requirements.
 
 <img width="708" height="482" alt="Screenshot 2026-12-06 042834" src="https://github.com/user-attachments/assets/2b6a57a7-3c6a-4508-a5f2-4f3c8cbfc208" />
 
