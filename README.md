@@ -34,6 +34,8 @@ A **HelpMe API** was created to access and manage application ticket data at the
 
 This application was designed using a **modular monolith** architecture approach. This design methodology was chosen as given the small timeframe, the different aspects of the application could be designed and built independently in modules but would be simple to deploy and host as a monolith codebase. A full-stack Javascript tech stack was chosen to keep a simple application build.
 
+A particular empahsis was placed on the front-end UI so that it gave users both a good experience on browsers on a computer/laptop as well as mobiule devices.
+
 The breakdown of modules was as follows:
 
 1. Database
@@ -83,7 +85,28 @@ The following database schema was desinged to ensure the right tables were being
 
 <img width="708" height="482" alt="Screenshot 2026-12-06 042834" src="https://github.com/user-attachments/assets/2b6a57a7-3c6a-4508-a5f2-4f3c8cbfc208" />
 
+### Test Automation Coverage
 
+The automated test suite focuses on:
+
+1. An API test suite that focuses on validating the stated endpoints and error handling
+2. A End-to-end test suite with happy path UI test cases to validate functionality and end to end scenarios
+
+Additional features, such as personal pinning and internal Work Notes, were covered through manual functional testing but are not currently included in the automated test suite.
+
+The automated tests run locally and do not interact with the AWS-hosted application and are not yet configured to be run automatically or on any deployments.
+
+## AI Usage
+
+AI in the form of ChatGPT was utilized to help scale this application in the small timeframe. Tasks such as building out the front end HTML, CSS and creating resuable functions were given to the AI agent to help speed up development. Any tasks delegated to the AI were tied back to our clearly defined design choices, were rigorously overviewed to ensure no AI errors or misinterpretations, the code output met proper development standards and was tested to ensure it achieved the outlined requirements.
+
+## Future Improvement
+
+Despite the progress made on this assignment, this application still has a lot of room for improvement:
+1. The login and account functionality is required to give the best experience
+2. Tickets can not be cancelled (an oversight identified at the end)
+3. The dashboards can not be filtered by date or time period, so all tickets will justt persist on the student or agent view
+4. Agent ability to edit ticket values and have more fields would be necessary for this app to be usefull to them 
 
 
 
