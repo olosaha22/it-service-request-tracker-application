@@ -1,3 +1,5 @@
+<img width="150" height="80" alt="a98edeae-6360-405d-b7b3-d70f19008235" src="https://github.com/user-attachments/assets/bb380914-903a-4417-a602-a4f5e047b272" />
+
 # HelpMe - IT Ticket Management Application
 Creating this repository to demonstrate my approach to a Campus Ticket Tracker Application assignment!
 
@@ -41,10 +43,18 @@ The breakdown of modules was as follows:
    2.  API built with Express.js
 4. Front-End User Interface
    1.  Combination of HTML, CSS and JavaScript
+  
+### Requirements
+
+
 
 ### Database
 
 The following database schema was desinged to capture the major requirements from the assignment.
+
+<img width="708" height="482" alt="Screenshot 2026-12-06 042834" src="https://github.com/user-attachments/assets/2b6a57a7-3c6a-4508-a5f2-4f3c8cbfc208" />
+
+
 
 
 
