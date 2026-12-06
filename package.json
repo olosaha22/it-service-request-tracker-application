@@ -9,7 +9,7 @@
     "dev": "node --env-file=.env --watch server.js",
     "seed": "node database/test_information.js",
     "test:api": "playwright test tests/api",
-    "test:ui": "playwright test tests/e2e",
+    "test:ui": "playwright test tests/End-to-end",
     "test:report": "playwright show-report"
   },
   "keywords": [],
