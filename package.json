@@ -4,10 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "playwright test",
     "start": "node --env-file=.env server.js",
     "dev": "node --env-file=.env --watch server.js",
-    "seed": "node database/test_information.js"
+    "seed": "node database/test_information.js",
+    "test:api": "playwright test tests/api",
+    "test:ui": "playwright test tests/e2e",
+    "test:report": "playwright show-report"
   },
   "keywords": [],
   "author": "",
@@ -21,5 +24,8 @@
   },
   "allowScripts": {
     "better-sqlite3@13.2.0": true
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
   }
 }

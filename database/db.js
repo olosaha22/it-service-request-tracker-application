@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 // Determine the database and schema file locations
-const dbPath = path.join(__dirname, 'campus.db');
+const dbPath = process.env.DB_PATH || path.join(__dirname, 'campus.db');
 const schemaPath = path.join(__dirname, 'schema.sql');
 
 // Open or create the database
