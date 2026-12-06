@@ -1,4 +1,4 @@
-<img width="150" height="80" alt="a98edeae-6360-405d-b7b3-d70f19008235" src="https://github.com/user-attachments/assets/bb380914-903a-4417-a602-a4f5e047b272" />
+<img width="150" height="80" alt="02da955c-dcb3-428b-8dea-20ef324eddc5" src="https://github.com/user-attachments/assets/8793384b-09e5-42a8-b5de-45303ee397b0" />
 
 # HelpMe - IT Ticket Management Application
 Creating this repository to demonstrate my approach to a Campus Ticket Tracker Application assignment!
