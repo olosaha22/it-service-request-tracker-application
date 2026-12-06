@@ -1,4 +1,4 @@
-<img width="150" height="80" alt="02da955c-dcb3-428b-8dea-20ef324eddc5" src="https://github.com/user-attachments/assets/8793384b-09e5-42a8-b5de-45303ee397b0" />
+<img width="135" height="50" alt="02da955c-dcb3-428b-8dea-20ef324eddc5" src="https://github.com/user-attachments/assets/818ce4df-2e47-4ee4-b363-5052ed8e42b8" />
 
 # HelpMe - IT Ticket Management Application
 Creating this repository to demonstrate my approach to a Campus Ticket Tracker Application assignment!
@@ -10,7 +10,7 @@ The goal of this assignment is to design and build a campus ticket tracker appli
 
 ### Web-browser application
 
-In order for this application to have the widest reach, it was built as a browser-based web application is currently live on this url -> https://helpme-it-ticket-tracker.duckdns.org/
+In order for this application to have the widest reach, it was built as a browser-based web application and is currently live on this url -> https://helpme-it-ticket-tracker.duckdns.org/
 
 It should be accessible through any web browser.
 
@@ -28,11 +28,11 @@ Sample Service Desk Agent Login ->
 Email: agent1@example.com 
 Password: Test123!
 
-A *HelpMe API* was created to access and manage application ticket data at the database level. See the API reference section lower down to learn about the functionalities this API offers.
+A **HelpMe API** was created to access and manage application ticket data at the database level. See the API reference section lower down to learn about the functionalities this API offers.
 
 ## Design Considerations
 
-This application was designed using a _modular monolith_ architecture approach. This design methodology was chosen as given the small timeframe, the different aspects of the application could be designed and built independently in modules but would be simple to deploy and host as a monolith codebase. A full-stack Javascript tech stack was chosen to keep a simple application build.
+This application was designed using a **modular monolith** architecture approach. This design methodology was chosen as given the small timeframe, the different aspects of the application could be designed and built independently in modules but would be simple to deploy and host as a monolith codebase. A full-stack Javascript tech stack was chosen to keep a simple application build.
 
 The breakdown of modules was as follows:
 
@@ -44,7 +44,7 @@ The breakdown of modules was as follows:
 4. Front-End User Interface
    1.  Combination of HTML, CSS and JavaScript
   
-### Requirements
+## Requirements
 
 
 
